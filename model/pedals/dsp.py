@@ -12,6 +12,8 @@ VT = 0.02585  # tensão térmica (V) a ~27 °C
 # Parâmetros SPICE aproximados dos diodos usados nos pedais
 DIODO_1N4148 = {"Is": 2.52e-9, "n": 1.752}   # silício (DS-1)
 DIODO_1N34A = {"Is": 2.0e-7, "n": 1.3}       # germânio (Klon Centaur)
+DIODO_1N914 = DIODO_1N4148                     # RAT, Big Muff (mesmo diodo)
+DIODO_LED_VERMELHO = {"Is": 1e-17, "n": 1.9}    # joelho ~1,7 V
 
 
 def para_float(audio_data):

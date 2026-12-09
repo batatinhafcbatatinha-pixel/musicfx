@@ -1,6 +1,6 @@
 import numpy as np
 
-from .pedal import Pedal, TipoPedal
+from .pedal import Controle, Pedal, TipoPedal
 from .dsp import Filtro, ler_fracionario, rc_passa_altas, rc_passa_baixa, saturacao_trilho
 
 
@@ -20,6 +20,12 @@ class BossDD3Delay(Pedal):
     _FAIXAS_MS = {"50ms": (12.5, 50.0), "200ms": (50.0, 200.0), "800ms": (200.0, 800.0)}
     _HOLD_MS = 800.0
     _GLIDE = 0.002  # fração do caminho até o novo tempo percorrida por amostra
+
+    MARCA = "BOSS"
+    MODELO = "DD-3"
+    ANO = 1986
+    DESCRICAO = "O delay digital branco da BOSS. The Edge, Kirk Hammett."
+    CONTROLES = (Controle("effect_level", "E.LEVEL"), Controle("feedback", "F.BACK"), Controle("time", "D.TIME"), Controle("mode", "MODE", ("50ms", "200ms", "800ms", "hold")),)
 
     def __init__(self, sample_rate: int = 44100):
         super().__init__("Boss DD-3 Digital Delay", sample_rate)

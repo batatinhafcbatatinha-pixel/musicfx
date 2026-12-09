@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.signal import lfilter
 
-from .pedal import Pedal, TipoPedal
+from .pedal import Controle, Pedal, TipoPedal
 from .dsp import Filtro, escrever_circular, ler_fracionario, rc_passa_altas, rc_passa_baixa
 
 
@@ -60,6 +60,12 @@ class BossRV6Reverb(Pedal):
     """
 
     _DELAY_MODO_MS = 400.0
+
+    MARCA = "BOSS"
+    MODELO = "RV-6"
+    ANO = 2014
+    DESCRICAO = "Reverb com oito modos, de room a shimmer."
+    CONTROLES = (Controle("level", "E.LEVEL"), Controle("tone", "TONE"), Controle("time", "TIME"), Controle("mode", "MODE", tuple(_MODOS)),)
 
     def __init__(self, sample_rate: int = 44100):
         super().__init__("Boss RV-6 Reverb", sample_rate)

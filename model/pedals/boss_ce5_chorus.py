@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.signal import butter
 
-from .pedal import Pedal, TipoPedal
+from .pedal import Controle, Pedal, TipoPedal
 from .dsp import (Filtro, escrever_circular, ler_fracionario, rc_passa_altas,
                   shelf_agudos, shelf_graves)
 
@@ -26,6 +26,12 @@ class BossCE5Chorus(Pedal):
     _EXCURSAO_MAX_MS = 5.0
     _RATE_MIN = 0.1
     _RATE_MAX = 6.0
+
+    MARCA = "BOSS"
+    MODELO = "CE-5"
+    ANO = 1991
+    DESCRICAO = "Chorus Ensemble com filtro de graves e agudos."
+    CONTROLES = (Controle("level", "E.LEVEL"), Controle("rate", "RATE"), Controle("depth", "DEPTH"), Controle("low", "LOW"), Controle("high", "HIGH"),)
 
     def __init__(self, sample_rate: int = 44100):
         super().__init__("Boss CE-5 Chorus", sample_rate)

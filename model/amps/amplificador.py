@@ -1,8 +1,44 @@
 import numpy as np
 from abc import ABC, abstractmethod
 
+from model.pedals.pedal import Controle
+
 
 class Amplificador(ABC):
+
+    CONTROLES: tuple[Controle, ...] = ()
+    MARCA = ""
+    MODELO = ""
+    ANO = None
+    DESCRICAO = ""
+
+    def controles(self):
+        return self.CONTROLES
+
+    def get_param(self, attr):
+        return getattr(self, attr)
+
+    def set_param(self, attr, valor):
+        getattr(self, f"set_{attr}")(valor)
+
+    def estado(self) -> dict:
+        return {"ativo": self.ativo, "params": {c.attr: self.get_param(c.attr) for c in self.CONTROLES}}
+
+    def restaurar(self, estado: dict):
+        self.ativo = bool(estado.get("ativo", False))
+        validos = {c.attr: c for c in self.CONTROLES}
+        for attr, valor in estado.get("params", {}).items():
+            c = validos.get(attr)
+            if c is None or (c.opcoes is not None and valor not in c.opcoes):
+                continue
+            try:
+                self.set_param(attr, valor)
+            except (TypeError, ValueError):
+                pass
+
+    def alternar(self):
+        self.ativo = not self.ativo
+        return self.ativo
 
     def __init__(self, nome: str, sample_rate: int = 48000):
         self.nome = nome

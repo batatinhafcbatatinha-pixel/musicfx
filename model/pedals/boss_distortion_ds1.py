@@ -1,6 +1,6 @@
 import numpy as np
 
-from .pedal import Pedal, TipoPedal
+from .pedal import Controle, Pedal, TipoPedal
 from .dsp import (DIODO_1N4148, Filtro, Sobreamostragem, analogico_para_digital,
                   clipper_diodos, rc_passa_altas, rc_passa_baixa, saturacao_trilho)
 
@@ -39,6 +39,12 @@ class BossDistortionDS1(Pedal):
     _GANHO_BOOSTER = 56.0
     _TRILHO = 4.0  # 9 V com bias em 4,5 V
 
+    MARCA = "BOSS"
+    MODELO = "DS-1"
+    ANO = 1978
+    DESCRICAO = "A distorção laranja. Kurt Cobain, Joe Satriani, Steve Vai."
+    CONTROLES = (Controle("level", "LEVEL"), Controle("tone", "TONE"), Controle("distortion", "DIST"),)
+
     def __init__(self, sample_rate: int = 44100):
         super().__init__("BOSS DS-1 Distortion", sample_rate)
         self.distortion = 0.5
@@ -65,6 +71,9 @@ class BossDistortionDS1(Pedal):
     def set_intensidade(self, valor: float):
         self.distortion = float(np.clip(valor, 0.0, 1.0))
         self.intensidade = self.distortion
+
+    def set_distortion(self, valor: float):
+        self.set_intensidade(valor)
 
     def set_tone(self, valor: float):
         self.tone = float(np.clip(valor, 0.0, 1.0))

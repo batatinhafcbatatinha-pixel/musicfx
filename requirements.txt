@@ -1,6 +1,4 @@
 sounddevice
-pyaudio 
-textual
-# textual-dev
+textual>=8
 numpy
 scipy

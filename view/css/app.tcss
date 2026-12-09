@@ -1,142 +1,241 @@
-InicioScreen Static {
-    width: auto;
-    height: auto;
+/* Paleta: board de carpete escuro, rack em metal fosco, serigrafia creme,
+   lâmpadas âmbar e LEDs vermelhos. */
+
+Screen {
+    background: #16130f;
+    color: #e8dcc0;
 }
 
-InicioScreen Slider {
-    width: 20%;
+/* --- rack do topo -------------------------------------------------------- */
+#rack {
+    height: 5;
+    background: #23201b;
+    border-bottom: heavy #3a352d;
+    padding: 0 1;
+}
+#marca {
+    width: 12;
+    height: 3;
+    margin: 1 2 0 0;
+}
+#rack .campo {
+    width: 1fr;
+    height: 4;
+    margin: 0 1;
+    padding-top: 1;
+}
+#rack .master {
+    width: 30;
+    max-width: 30;
+}
+#rack .rotulo {
+    color: #8a7f6d;
+    text-style: bold;
     height: 1;
-    margin: 0 2;
+}
+#rack Select {
+    width: 100%;
+}
+#rack Select > SelectCurrent {
+    background: #16130f;
+    color: #e8dcc0;
+    border: none;
+}
+#rack Select:focus > SelectCurrent {
+    background: #2e2a23;
+}
+#rack Select > SelectOverlay {
+    background: #23201b;
+    border: tall #5a5348;
+    color: #e8dcc0;
+}
+#master {
+    margin-top: 1;
+}
+#power, #gravador {
+    margin: 1 0 0 2;
 }
 
-InicioScreen #equipamentos {
-    width: 100%;
-    height: 90%;
-    margin: 0 5 0 5;
-    # background: #e62f2f;
-    border: tall 50% #b89d9d;
-    align: center middle;
-    grid-size: 4 2;
-    grid-gutter: 1;
-    grid-columns: 24%;
-    grid-rows: 45%;
-    overflow-y: auto;
-    overflow-x: hidden;
+/* --- cadeia de sinal ------------------------------------------------------ */
+#cadeia {
+    height: 1;
+    margin: 1 2 0 2;
+    background: #16130f;
 }
 
-InicioScreen Container {
-    background: #231f1f;
-    width: 100%;
-    height: 100%;
-    margin: 0 0 0 0;
-    content-align: center middle;
-    align: center middle;
-    text-align: center;
-    Checkbox {
-        margin: 5;
-        height: auto;
-        width: auto;
-        background: transparent;
-        border: none;
-    }
-    .titulo_pedal {
-        margin-top: 1;
-    }
-    Static {
-        align: center middle;
-        text-align: center;
-        content-align: center middle;
-        height: auto;
-        width: 100%;
-    }
-    Horizontal {
-        align: center middle;
-        text-align: center;
-        content-align: center middle;
-        width: 100%;
-        height: auto;
-        Static {
-            height: auto;
-            width: auto;
-        }
-        Slider {
-            width: 50%;
-        }
-    }
+/* --- pedalboard ----------------------------------------------------------- */
+#board {
+    background: #16130f;
+    padding: 1 1 0 1;
+    scrollbar-color: #5a5348;
+    scrollbar-background: #16130f;
+    scrollbar-size-vertical: 1;
 }
-
-InicioScreen #dispositivos {
-    width: 100%;
-    margin: 2 5 3 5;
+#pedais {
+    grid-size: 5;
+    grid-columns: 36;
+    grid-rows: auto;
+    grid-gutter: 1 0;
     height: auto;
-    Select {
-        width: auto;
-        height: auto;
-        max-width: 30%;
-        height: auto;
-        margin: 0 3;
-        SelectOverlay {
-            width: auto;
-            height: auto;
-        }
-        Static {
-            width: auto;
-            height: auto;
-            text-align: center;
-            content-align: center middle;
-        }
-    }
-    Static {
-        width: auto;
-        height: 100%;
-        text-align: center;
-        content-align: center middle;
-    }
+    align-horizontal: center;
+}
+PedalCase {
+    height: auto;
+    margin: 0 2;
+    padding: 0;
+}
+PedalCase .knobs {
+    height: auto;
+    width: 100%;
+    align-horizontal: center;
+    background: transparent;
+}
+PedalCase .led {
+    padding-left: 1;
+    margin-top: 1;
+}
+PedalCase .led-centro {
+    margin-top: 0;
+    content-align: center middle;
+    padding-left: 0;
+    width: 100%;
+    text-align: center;
+}
+PedalCase .dobradica {
+    height: 1;
+}
+PedalCase .nome-boss {
+    padding: 1 0 0 0;
+}
+PedalCase .pad-boss {
+    height: 7;
+    width: 100%;
+}
+PedalCase .chapa-ts {
+    height: 6;
+    width: 100%;
+    margin-top: 1;
+}
+PedalCase .switch {
+    height: 3;
+    width: 100%;
+}
+PedalCase .rodape {
+    padding-bottom: 1;
+}
+PedalCase.layout-stomp .knobs, PedalCase.layout-ts .knobs {
+    margin-top: 1;
+}
+PedalCase.layout-round {
+    background: #16130f;
+}
+PedalCase .tampa {
+    height: 3;
+    width: 100%;
+}
+PedalCase .rosto {
+    height: auto;
+    width: 100%;
+}
+PedalCase.layout-wah .topo-wah {
+    padding: 1 0;
+}
+PedalCase.layout-wah Treadle {
+    margin: 0 1;
 }
 
-InicioScreen #volume_control {
-    margin: 2 5 2 5;
+/* --- amp ------------------------------------------------------------------ */
+AmpHead {
+    height: auto;
+    margin: 2 2 1 2;
+    background: #0e0e0e;
+    border: tall #0e0e0e;
+    border-title-color: #f4efe2;
+}
+AmpHead .logo-amp {
+    height: 3;
+    width: 100%;
     content-align: center middle;
-    height: 5%;
-    Static {
-        width: auto;
-        height: 100%;
-        text-align: center;
-        content-align: center middle;
-        margin: 0 3;
-    }
-    Slider {
-        # height: auto;
-        align: center middle;
-        content-align: center middle;
-        text-align: center;
-        height: 100%;
-    }
-    ProgressBar {
-        width: 100%;
-        height: 100%;
-        margin: 1 3;
-    }
-    Checkbox {
-        margin-left: 4;
-        height: 3;
-        width: auto;
-        margin-right: 2;
-    }
-    Button {
-        border: none;
-        min-width: 0;
-        min-height: 0;
-        height: 100%;
-        width: 5%;
-        margin: 0 2 0 2;
-        &:hover {
-            background: #f75050;
-        }
-        
-    }
-    #parar_button {
-            border: none;
-            display: none;
-    }
+    background: #0e0e0e;
+    border-top: solid #b5b0a3;
+    border-bottom: solid #b5b0a3;
+}
+AmpHead .painel {
+    height: auto;
+    background: #d9b65e;
+    padding: 1 2;
+}
+AmpHead .modelo-amp {
+    width: 22;
+    color: #1a1408;
+    background: #d9b65e;
+    padding-top: 1;
+}
+AmpHead .knobs {
+    width: 1fr;
+    height: auto;
+    align-horizontal: center;
+}
+AmpHead .knobs Knob {
+    margin: 0 1;
+}
+AmpHead .power-amp {
+    width: 10;
+    height: 2;
+    margin-top: 1;
+}
+AmpHead .grade {
+    height: 2;
+    background: #0e0e0e;
+}
+
+/* --- catálogo / log ------------------------------------------------------- */
+#titulo-cat {
+    height: 3;
+    padding: 1 2;
+    background: #23201b;
+}
+CatalogoScreen Horizontal {
+    height: 1fr;
+}
+#lista {
+    width: 1fr;
+    background: #16130f;
+    padding: 1 1;
+}
+#lista > ListItem {
+    background: #16130f;
+    padding: 0 1;
+}
+#lista > ListItem.-highlight {
+    background: #2e2a23;
+}
+#detalhe {
+    width: 46;
+    padding: 2 3;
+    background: #1d1a15;
+    border-left: heavy #3a352d;
+}
+#log {
+    background: #100e0b;
+    color: #b9d99a;
+    margin: 1 2;
+    border: none;
+    scrollbar-color: #5a5348;
+}
+
+Footer {
+    background: #23201b;
+    color: #e8dcc0;
+}
+Footer FooterKey .footer-key--key {
+    background: #3a352d;
+    color: #ffb000;
+}
+Footer FooterKey .footer-key--description {
+    color: #cfc6b4;
+}
+
+PedalCase.layout-stomp .knobs Knob, PedalCase.layout-round .knobs Knob {
+    margin: 0 1;
 }

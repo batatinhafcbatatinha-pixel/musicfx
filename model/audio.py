@@ -110,6 +110,24 @@ class Audio:
             return True
         return False
 
+    def mover_pedal(self, pedal, delta: int):
+        # Monta uma lista nova e troca de uma vez: o callback de áudio nunca
+        # vê a lista pela metade.
+        if pedal not in self.pedais:
+            return False
+        lista = list(self.pedais)
+        i = lista.index(pedal)
+        j = max(0, min(len(lista) - 1, i + delta))
+        if i == j:
+            return False
+        lista.insert(j, lista.pop(i))
+        self.pedais = lista
+        return True
+
+    def ordenar_pedais(self, nomes: list[str]):
+        pos = {n: i for i, n in enumerate(nomes)}
+        self.pedais = sorted(self.pedais, key=lambda p: pos.get(p.get_nome(), len(pos)))
+
     def get_sample_rate(self):
         return self._sample_rate
 

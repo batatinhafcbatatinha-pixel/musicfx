@@ -1,6 +1,6 @@
 import numpy as np
 
-from .pedal import Pedal, TipoPedal
+from .pedal import Controle, Pedal, TipoPedal
 from .dsp import (DIODO_1N34A, Filtro, Sobreamostragem, analogico_para_digital,
                   clipper_diodos, rc_passa_altas, rc_passa_baixa, saturacao_trilho,
                   shelf_agudos)
@@ -29,6 +29,12 @@ class KlonCentaur(Pedal):
     bypass_bufferizado = True
     _TRILHO_9V = 4.0     # estágio de ganho: 9 V com bias em 4,5 V
     _TRILHO_18V = 13.0   # somador: +18 V / -9 V com bias em 4,5 V
+
+    MARCA = "Klon"
+    MODELO = "Centaur"
+    ANO = 1994
+    DESCRICAO = "O overdrive transparente mais cobiçado do mundo. Bill Finnegan, Boston."
+    CONTROLES = (Controle("gain", "GAIN"), Controle("treble", "TREBLE"), Controle("output", "OUTPUT"),)
 
     def __init__(self, sample_rate: int = 44100):
         super().__init__("Klon Centaur", sample_rate)

@@ -2,7 +2,7 @@ import math
 
 import numpy as np
 
-from .pedal import Pedal, TipoPedal
+from .pedal import Controle, Pedal, TipoPedal
 from .dsp import coef_tempo
 
 
@@ -24,6 +24,12 @@ class NS2NoiseSuppressor(Pedal):
     _HOLD_MS = 20.0
     _RAZAO_EXPANSAO = 4.0  # 1:4 abaixo do threshold
     _ATENUACAO_MAX_DB = -80.0
+
+    MARCA = "BOSS"
+    MODELO = "NS-2"
+    ANO = 1987
+    DESCRICAO = "Supressor de ruído usado em quase todo pedalboard de high gain."
+    CONTROLES = (Controle("threshold", "THRES"), Controle("decay", "DECAY"), Controle("mode", "MODE", ("reduction", "mute")),)
 
     def __init__(self, sample_rate: int = 44100):
         super().__init__("NS-2 Noise Suppressor", sample_rate)

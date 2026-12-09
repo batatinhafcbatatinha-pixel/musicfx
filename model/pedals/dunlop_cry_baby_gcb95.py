@@ -1,6 +1,6 @@
 import numpy as np
 
-from .pedal import Pedal, TipoPedal
+from .pedal import Controle, Pedal, TipoPedal
 from .dsp import Filtro, rc_passa_altas
 
 
@@ -29,6 +29,12 @@ class DunlopCryBabyGCB95(Pedal):
     _R7 = 33e3
     _FATOR_CARGA = 3.0  # carga do circuito sobre o Q ideal do tanque LC
     _GANHO_PICO_DB = 18.0
+
+    MARCA = "Dunlop"
+    MODELO = "Cry Baby GCB-95"
+    ANO = 1982
+    DESCRICAO = "O wah padrão. Hendrix, Slash, Kirk Hammett."
+    CONTROLES = (Controle("wah", "PEDAL"),)
 
     def __init__(self, sample_rate: int = 44100):
         super().__init__("Dunlop Cry Baby GCB-95", sample_rate)

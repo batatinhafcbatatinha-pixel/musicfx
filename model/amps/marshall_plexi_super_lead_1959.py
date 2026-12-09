@@ -1,8 +1,20 @@
 import numpy as np
+from model.pedals.pedal import Controle
+
 from .amplificador import Amplificador
 
 
 class MarshallPlexiSuperLead1959(Amplificador):
+    MARCA = "Marshall"
+    MODELO = "Super Lead 1959"
+    ANO = 1965
+    DESCRICAO = "O cabeçote Plexi de 100 W. Hendrix, Angus Young, Eddie Van Halen."
+    CONTROLES = (
+        Controle("presence", "PRESENCE"), Controle("bass", "BASS"), Controle("mid", "MIDDLE"),
+        Controle("treble", "TREBLE"), Controle("volume", "LOUDNESS"),
+        Controle("canal", "INPUT", ("bright", "normal")),
+    )
+
     def __init__(self, sample_rate: int = 48000):
         super().__init__("Marshall Plexi Super Lead 1959", sample_rate)
         self.canal = 'bright'
