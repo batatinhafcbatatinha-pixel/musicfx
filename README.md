@@ -1,19 +1,23 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/framework-Textual-5967FF?logo=textual" />
-  <img src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Rust-1.80%2B-orange?logo=rust&logoColor=white" />
+  <img src="https://img.shields.io/badge/Audio-real--time-4a9" />
 </p>
 
 # musicfx
 
-Simulador de pedais de guitarra em tempo real, no terminal. Cada pedal é modelado a partir do esquema
+Simulador de pedais de guitarra em tempo real. Cada pedal é modelado a partir do esquema
 do circuito original (estágios de ganho, clipping por diodos, tone stacks, BBD etc.) e desenhado
-para ser reconhecido de longe como o modelo real: cor do gabinete, posição dos knobs, serigrafia e
-tipo de footswitch.
+para ser reconhecido de longe como o modelo real.
 
 ![Pedalboard](assets/images/tela.png)
 
-> Branches: **`python`** (esta, Python + Textual) e **`rust`** (reescrita em Rust + ratatui + cpal).
+## Versões (branches)
+
+| Branch | Stack | Interface |
+|---|---|---|
+| [`python`](../../tree/python) | Python + Textual + sounddevice | Terminal (TUI), pedais desenhados em texto/ANSI |
+| [`rust`](../../tree/rust) | Rust + egui/eframe + cpal | Janela gráfica nativa, pedais desenhados em GUI |
 
 ## Equipamentos
 
@@ -36,25 +40,31 @@ tipo de footswitch.
 | BOSS RV-6 Reverb | Reverb | E.LEVEL, TONE, TIME, MODE |
 | Marshall Super Lead 1959 (Plexi) | Amp | PRESENCE, BASS, MIDDLE, TREBLE, LOUDNESS, INPUT |
 
-## Rodando
+## Como rodar
 
-```
+### Python (branch `python`)
+```bash
 python -m venv .venv
 .venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 python main.py
 ```
 
+### Rust (branch `rust`)
+```bash
+git checkout rust
+cargo run --release
+```
+
 ## Controles
 
 | Ação | Como |
 |---|---|
-| Girar knob | roda do mouse, arrastar, ou ↑/↓ com o knob em foco (shift = passo maior) |
-| Ligar/desligar pedal | clicar no footswitch, ou espaço com um knob do pedal em foco |
+| Girar knob | roda do mouse / arrastar (GUI) ou ↑/↓ com foco (TUI) |
+| Ligar/desligar pedal | clicar no footswitch, ou Espaço |
 | Mudar o pedal de lugar na cadeia | `<` / `>` |
-| Áudio on/off | botão POWER ou F5 |
-| Gravar / parar | REC ou F6 / F7 (salva `gravacao.wav`) |
-| Telas | F1 board · F2 catálogo (escolher pedais do board) · F3 log |
-| Sair (salva o estado) | Ctrl+Q |
+| Áudio on/off | botão POWER / F5 |
+| Gravar / parar | REC / F6 / F7 (salva `gravacao.wav`) |
+| Telas | Board · Catálogo · Log |
 
-O estado (knobs, pedais ligados, ordem e dispositivos) fica em `data/musicfx.db`.
+O estado (knobs, pedais ligados, ordem e dispositivos) é salvo localmente (`data/`).
