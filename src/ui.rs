@@ -25,17 +25,28 @@ pub struct App {
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         let mut visuals = egui::Visuals::dark();
-        visuals.panel_fill = Color32::from_rgb(0x16, 0x13, 0x10);
-        visuals.window_fill = Color32::from_rgb(0x1c, 0x18, 0x14);
-        visuals.extreme_bg_color = Color32::from_rgb(0x12, 0x10, 0x0d);
-        visuals.faint_bg_color = Color32::from_rgb(0x24, 0x20, 0x1b);
-        visuals.widgets.noninteractive.bg_fill = Color32::from_rgb(0x24, 0x20, 0x1b);
-        visuals.widgets.inactive.bg_fill = Color32::from_rgb(0x2b, 0x26, 0x20);
-        visuals.widgets.hovered.bg_fill = Color32::from_rgb(0x3a, 0x33, 0x2a);
-        visuals.widgets.active.bg_fill = Color32::from_rgb(0x4a, 0x40, 0x34);
-        visuals.override_text_color = Some(Color32::from_rgb(0xf3, 0xea, 0xd7));
+        visuals.panel_fill = Color32::from_rgb(0x12, 0x16, 0x1c);
+        visuals.window_fill = Color32::from_rgb(0x1b, 0x21, 0x29);
+        visuals.extreme_bg_color = Color32::from_rgb(0x0d, 0x11, 0x17);
+        visuals.faint_bg_color = Color32::from_rgb(0x23, 0x2b, 0x35);
+        visuals.widgets.noninteractive.bg_fill = Color32::from_rgb(0x23, 0x2b, 0x35);
+        visuals.widgets.inactive.bg_fill = Color32::from_rgb(0x29, 0x33, 0x40);
+        visuals.widgets.hovered.bg_fill = Color32::from_rgb(0x37, 0x45, 0x55);
+        visuals.widgets.active.bg_fill = Color32::from_rgb(0x45, 0x55, 0x68);
+        visuals.override_text_color = Some(Color32::from_rgb(0xec, 0xf0, 0xf6));
         visuals.selection.bg_fill = Color32::from_rgb(0xc8, 0x8a, 0x2a);
+        visuals.widgets.inactive.corner_radius = CornerRadius::same(6);
+        visuals.widgets.hovered.corner_radius = CornerRadius::same(6);
+        visuals.widgets.active.corner_radius = CornerRadius::same(6);
         cc.egui_ctx.set_visuals(visuals);
+        cc.egui_ctx.style_mut(|style| {
+            style.spacing.item_spacing = Vec2::new(10.0, 10.0);
+            style.spacing.button_padding = Vec2::new(12.0, 8.0);
+            style.spacing.interact_size.y = 32.0;
+            style.text_styles.insert(egui::TextStyle::Body, FontId::proportional(14.0));
+            style.text_styles.insert(egui::TextStyle::Button, FontId::proportional(13.0));
+            style.text_styles.insert(egui::TextStyle::Heading, FontId::proportional(26.0));
+        });
 
         let estado = rack::carregar_estado();
         let mut r = Rack::novo(48_000.0);
@@ -142,15 +153,15 @@ impl eframe::App for App {
         self.tick();
         ctx.request_repaint_after(std::time::Duration::from_millis(33));
 
-        egui::TopBottomPanel::top("topo").frame(egui::Frame::new().fill(Color32::from_rgb(0x1f, 0x1b, 0x16)).inner_margin(egui::Margin::symmetric(16, 10)).stroke(Stroke::new(1.0, Color32::from_rgb(0x3a, 0x33, 0x2b)))).show(ctx, |ui| {
+        egui::TopBottomPanel::top("topo").frame(egui::Frame::new().fill(Color32::from_rgb(0x19, 0x20, 0x29)).inner_margin(egui::Margin::symmetric(16, 10)).stroke(Stroke::new(1.0_f32, Color32::from_rgb(0x34, 0x40, 0x50)))).show(ctx, |ui| {
             self.topo(ui);
         });
 
-        egui::TopBottomPanel::bottom("rodape").frame(egui::Frame::new().fill(Color32::from_rgb(0x1a, 0x17, 0x13)).inner_margin(egui::Margin::symmetric(16, 6))).show(ctx, |ui| {
+        egui::TopBottomPanel::bottom("rodape").frame(egui::Frame::new().fill(Color32::from_rgb(0x15, 0x1b, 0x23)).inner_margin(egui::Margin::symmetric(16, 6))).show(ctx, |ui| {
             self.rodape(ui);
         });
 
-        egui::CentralPanel::default().frame(egui::Frame::new().fill(Color32::from_rgb(0x16, 0x13, 0x10)).inner_margin(egui::Margin::same(12))).show(ctx, |ui| {
+        egui::CentralPanel::default().frame(egui::Frame::new().fill(Color32::from_rgb(0x12, 0x16, 0x1c)).inner_margin(egui::Margin::same(12))).show(ctx, |ui| {
             match self.tela {
                 Tela::Board => self.tela_board(ui),
                 Tela::Catalogo => self.tela_catalogo(ui),
@@ -179,20 +190,24 @@ impl App {
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing.x = 10.0;
             ui.label(RichText::new("musicfx").size(22.0).strong().color(Color32::from_rgb(0xff, 0xc8, 0x6a)));
-            ui.label(RichText::new("pedalboard").size(12.0).color(Color32::from_rgb(0x8a, 0x7f, 0x6d)));
+            ui.label(RichText::new("GUITAR STUDIO").size(11.0).color(Color32::from_rgb(0xa2, 0xaf, 0xbf)));
 
             ui.separator();
             let tab = |ui: &mut Ui, label: &str, ativo: bool| -> Response {
-                let (bg, fg) = if ativo { (Color32::from_rgb(0xc8, 0x8a, 0x2a), Color32::from_rgb(0x1a, 0x14, 0x0c)) } else { (Color32::from_rgb(0x2b, 0x26, 0x20), Color32::from_rgb(0xd8, 0xcc, 0xb8)) };
+                let (bg, fg) = if ativo { (Color32::from_rgb(0xc8, 0x8a, 0x2a), Color32::from_rgb(0x1a, 0x14, 0x0c)) } else { (Color32::from_rgb(0x29, 0x33, 0x40), Color32::from_rgb(0xd8, 0xcc, 0xb8)) };
                 ui.add(egui::Button::new(RichText::new(label).color(fg).strong()).fill(bg).corner_radius(CornerRadius::same(6)))
             };
-            if tab(ui, "Board", self.tela == Tela::Board).clicked() { self.tela = Tela::Board; }
+            if tab(ui, "Pedalboard", self.tela == Tela::Board).clicked() { self.tela = Tela::Board; }
             if tab(ui, "Catálogo", self.tela == Tela::Catalogo).clicked() { self.tela = Tela::Catalogo; }
-            if tab(ui, "Log", self.tela == Tela::Log).clicked() { self.tela = Tela::Log; }
+            if tab(ui, "Diagnóstico", self.tela == Tela::Log).clicked() { self.tela = Tela::Log; }
 
-            ui.separator();
-
-            ui.label(RichText::new("IN").small().color(Color32::from_rgb(0x8a, 0x7f, 0x6d)));
+        });
+        ui.add_space(8.0);
+        ui.separator();
+        ui.add_space(4.0);
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing.x = 10.0;
+            ui.label(RichText::new("IN").small().color(Color32::from_rgb(0xa2, 0xaf, 0xbf)));
             let entrada_atual = self.entrada_sel.clone().unwrap_or_else(|| "(nenhuma)".into());
             egui::ComboBox::from_id_salt("entrada").selected_text(truncar(&entrada_atual, 28)).width(180.0).show_ui(ui, |ui| {
                 let mut mudou = None;
@@ -202,7 +217,7 @@ impl App {
                 if let Some(n) = mudou { self.entrada_sel = Some(n); self.salvar_estado(); if self.motor.is_some() { self.motor = None; self.alternar_audio(); } }
             });
 
-            ui.label(RichText::new("OUT").small().color(Color32::from_rgb(0x8a, 0x7f, 0x6d)));
+            ui.label(RichText::new("OUT").small().color(Color32::from_rgb(0xa2, 0xaf, 0xbf)));
             let saida_atual = self.saida_sel.clone().unwrap_or_else(|| "(nenhuma)".into());
             egui::ComboBox::from_id_salt("saida").selected_text(truncar(&saida_atual, 28)).width(180.0).show_ui(ui, |ui| {
                 let mut mudou = None;
@@ -220,14 +235,17 @@ impl App {
 
             ui.separator();
 
+        });
+        ui.add_space(4.0);
+        ui.horizontal_wrapped(|ui| {
             // Master
-            ui.label(RichText::new("MASTER").small().strong().color(Color32::from_rgb(0x8a, 0x7f, 0x6d)));
+            ui.label(RichText::new("MASTER").small().strong().color(Color32::from_rgb(0xa2, 0xaf, 0xbf)));
             let mut vol = self.rack.lock().unwrap().volume;
             let slider = egui::Slider::new(&mut vol, 0.0..=1.0).show_value(false).custom_formatter(|v, _| format!("{}%", (v * 100.0).round() as i32));
             if ui.add_sized([120.0, 18.0], slider).changed() {
                 self.rack.lock().unwrap().volume = vol;
             }
-            ui.label(RichText::new(format!("{}%", (vol * 100.0).round() as i32)).small().color(Color32::from_rgb(0xf3, 0xea, 0xd7)));
+            ui.label(RichText::new(format!("{}%", (vol * 100.0).round() as i32)).small().color(Color32::from_rgb(0xec, 0xf0, 0xf6)));
 
             // VU
             vu_meter(ui, self.vu);
@@ -236,7 +254,7 @@ impl App {
 
             // Power
             let ligado = self.motor.is_some();
-            let (pbg, pfg, ptxt) = if ligado { (Color32::from_rgb(0x6a, 0x4a, 0x12), Color32::from_rgb(0xff, 0xe0, 0x90), "● AUDIO ON") } else { (Color32::from_rgb(0x2b, 0x26, 0x20), Color32::from_rgb(0x9a, 0x8f, 0x7d), "○ AUDIO OFF") };
+            let (pbg, pfg, ptxt) = if ligado { (Color32::from_rgb(0x6a, 0x4a, 0x12), Color32::from_rgb(0xff, 0xe0, 0x90), "● AUDIO ON") } else { (Color32::from_rgb(0x29, 0x33, 0x40), Color32::from_rgb(0x9a, 0x8f, 0x7d), "○ AUDIO OFF") };
             if ui.add(egui::Button::new(RichText::new(ptxt).color(pfg).strong()).fill(pbg).corner_radius(CornerRadius::same(6))).clicked() {
                 self.alternar_audio();
             }
@@ -245,11 +263,11 @@ impl App {
             let (gravando, tem_grav) = { let r = self.rack.lock().unwrap(); (r.gravando, !r.gravacao.is_empty()) };
             let segs = self.segundos_gravacao();
             let rec_label = format!("● REC {:02}:{:02}", segs / 60, segs % 60);
-            let (rbg, rfg) = if gravando { (Color32::from_rgb(0x7a, 0x1a, 0x14), Color32::from_rgb(0xff, 0xc8, 0xc0)) } else if tem_grav { (Color32::from_rgb(0x4a, 0x2a, 0x10), Color32::from_rgb(0xff, 0xd0, 0x90)) } else { (Color32::from_rgb(0x2b, 0x26, 0x20), Color32::from_rgb(0x9a, 0x8f, 0x7d)) };
+            let (rbg, rfg) = if gravando { (Color32::from_rgb(0x7a, 0x1a, 0x14), Color32::from_rgb(0xff, 0xc8, 0xc0)) } else if tem_grav { (Color32::from_rgb(0x4a, 0x2a, 0x10), Color32::from_rgb(0xff, 0xd0, 0x90)) } else { (Color32::from_rgb(0x29, 0x33, 0x40), Color32::from_rgb(0x9a, 0x8f, 0x7d)) };
             if ui.add(egui::Button::new(RichText::new(rec_label).color(rfg).strong()).fill(rbg).corner_radius(CornerRadius::same(6))).clicked() {
                 self.alternar_gravacao();
             }
-            if (gravando || tem_grav) && ui.add(egui::Button::new(RichText::new("■ SALVAR").color(Color32::from_rgb(0xf3, 0xea, 0xd7))).fill(Color32::from_rgb(0x3a, 0x2a, 0x24)).corner_radius(CornerRadius::same(6))).clicked() {
+            if (gravando || tem_grav) && ui.add(egui::Button::new(RichText::new("■ SALVAR").color(Color32::from_rgb(0xec, 0xf0, 0xf6))).fill(Color32::from_rgb(0x3a, 0x2a, 0x24)).corner_radius(CornerRadius::same(6))).clicked() {
                 self.parar_gravacao();
             }
         });
@@ -261,11 +279,11 @@ impl App {
                 let cor = if erro { Color32::from_rgb(0xff, 0x6a, 0x5a) } else { Color32::from_rgb(0xff, 0xc8, 0x6a) };
                 ui.label(RichText::new(msg).color(cor).strong());
             } else {
-                ui.label(RichText::new("Arraste o knob para girar · scroll para ajuste fino · clique no footswitch para ligar/desligar · < > move na cadeia").small().color(Color32::from_rgb(0x8a, 0x7f, 0x6d)));
+                ui.label(RichText::new("Arraste o knob para girar · scroll para ajuste fino · clique no footswitch para ligar/desligar · < > move na cadeia").small().color(Color32::from_rgb(0xa2, 0xaf, 0xbf)));
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 let fs = self.rack.lock().unwrap().fs as u32;
-                ui.label(RichText::new(format!("{} Hz", fs)).small().color(Color32::from_rgb(0x8a, 0x7f, 0x6d)));
+                ui.label(RichText::new(format!("{} Hz", fs)).small().color(Color32::from_rgb(0xa2, 0xaf, 0xbf)));
             });
         });
     }
@@ -278,7 +296,7 @@ fn truncar(s: &str, max: usize) -> String {
 fn vu_meter(ui: &mut Ui, nivel: f32) {
     let (rect, _) = ui.allocate_exact_size(Vec2::new(90.0, 14.0), Sense::hover());
     let p = ui.painter_at(rect);
-    p.rect_filled(rect, CornerRadius::same(3), Color32::from_rgb(0x20, 0x1c, 0x18));
+    p.rect_filled(rect, CornerRadius::same(3), Color32::from_rgb(0x1c, 0x24, 0x2e));
     let n = nivel.clamp(0.0, 1.0);
     let w = rect.width() * n;
     if w > 1.0 {
@@ -290,7 +308,7 @@ fn vu_meter(ui: &mut Ui, nivel: f32) {
         let color = if n > 0.85 { red } else if n > 0.65 { amber } else { green };
         p.rect_filled(fill, CornerRadius::same(3), color);
     }
-    p.rect_stroke(rect, CornerRadius::same(3), Stroke::new(1.0, Color32::from_rgb(0x4a, 0x42, 0x38)), StrokeKind::Inside);
+    p.rect_stroke(rect, CornerRadius::same(3), Stroke::new(1.0_f32, Color32::from_rgb(0x4a, 0x42, 0x38)), StrokeKind::Inside);
 }
 
 #[derive(Clone, Copy)]
@@ -340,9 +358,24 @@ fn clarear(c: Color32, f: f32) -> Color32 {
 
 impl App {
     fn tela_board(&mut self, ui: &mut Ui) {
-        // cadeia de sinal
-        self.cadeia(ui);
-        ui.add_space(8.0);
+        ui.horizontal(|ui| {
+            ui.heading("Seu pedalboard");
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                if ui.button("+ Adicionar pedais").clicked() { self.tela = Tela::Catalogo; }
+            });
+        });
+        ui.label(RichText::new("Seu timbre, do primeiro pedal ao amplificador.").color(rgb(162, 175, 191)));
+        ui.add_space(6.0);
+        egui::Frame::new()
+            .fill(rgb(25, 32, 41))
+            .corner_radius(CornerRadius::same(8))
+            .inner_margin(12)
+            .show(ui, |ui| {
+                ui.set_min_width(ui.available_width());
+                ui.label(RichText::new("CADEIA DE SINAL").small().strong().color(rgb(162, 175, 191)));
+                self.cadeia(ui);
+            });
+        ui.add_space(14.0);
 
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             // Pedais
@@ -378,9 +411,15 @@ impl App {
             };
 
             let largura_disponivel = ui.available_width();
-            let card_w = 210.0f32;
-            let gap = 14.0f32;
-            let _cols = ((largura_disponivel + gap) / (card_w + gap)).floor().max(1.0) as usize;
+            let gap = 18.0f32;
+            let cols = ((largura_disponivel + gap) / (224.0 + gap)).floor().max(1.0);
+            let card_w = ((largura_disponivel - gap * (cols - 1.0)) / cols).min(280.0);
+            if info_pedais.is_empty() {
+                ui.add_space(20.0);
+                ui.label(RichText::new("Comece pelo seu primeiro pedal.").size(20.0).strong());
+                if ui.button("Abrir catálogo").clicked() { self.tela = Tela::Catalogo; }
+                ui.add_space(20.0);
+            }
 
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::new(gap, gap);
@@ -392,6 +431,8 @@ impl App {
 
             ui.add_space(18.0);
 
+            ui.label(RichText::new("AMPLIFICADOR").small().strong().color(rgb(162, 175, 191)));
+            ui.add_space(4.0);
             // Amp
             let amp_ui = {
                 let r = self.rack.lock().unwrap();
@@ -405,7 +446,7 @@ impl App {
                 }).collect();
                 PedalUi { slot_idx: usize::MAX, id: s.id().to_string(), ativo: s.ativo, marca: info.marca.to_string(), modelo: info.modelo.to_string(), controles }
             };
-            if let Some(a) = amp_card(ui, &amp_ui, (largura_disponivel - 20.0).clamp(500.0, 980.0)) {
+            if let Some(a) = amp_card(ui, &amp_ui, largura_disponivel.min(1100.0)) {
                 acoes.push(a);
             }
 
@@ -436,15 +477,15 @@ impl App {
         };
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing.x = 4.0;
-            badge(ui, "GTR", Color32::from_rgb(0xf3,0xea,0xd7), Color32::from_rgb(0x2b,0x26,0x20), true);
+            badge(ui, "GTR", Color32::from_rgb(0xec, 0xf0, 0xf6), Color32::from_rgb(0x29, 0x33, 0x40), true);
             seta(ui);
             for (_i, sigla, ativo, id) in &itens {
                 let sk = skin_de(id);
-                let (bg, fg) = if *ativo { (sk.corpo, if claro(sk.corpo) { rgb(0x14,0x14,0x14) } else { rgb(0xf5,0xf5,0xf5) }) } else { (rgb(0x2a,0x25,0x20), rgb(0x8a,0x7f,0x6d)) };
+                let (bg, fg) = if *ativo { (sk.corpo, if claro(sk.corpo) { rgb(0x14,0x14,0x14) } else { rgb(0xf5,0xf5,0xf5) }) } else { (rgb(0x2a,0x25,0x20), rgb(0xa2, 0xaf, 0xbf)) };
                 badge(ui, sigla, fg, bg, *ativo);
                 seta(ui);
             }
-            let (bg, fg) = if amp_ativo { (rgb(0xd9,0xb6,0x5e), rgb(0x1a,0x14,0x08)) } else { (rgb(0x2a,0x25,0x20), rgb(0x8a,0x7f,0x6d)) };
+            let (bg, fg) = if amp_ativo { (rgb(0xd9,0xb6,0x5e), rgb(0x1a,0x14,0x08)) } else { (rgb(0x2a,0x25,0x20), rgb(0xa2, 0xaf, 0xbf)) };
             badge(ui, "AMP", fg, bg, amp_ativo);
         });
     }
@@ -498,9 +539,9 @@ fn knob_control(ui: &mut Ui, label: &str, valor: f32, opcoes: Option<&[String]>,
     // knob body
     p.circle_filled(center + Vec2::new(0.0, 2.0), radius + 1.0, Color32::from_black_alpha(60));
     p.circle_filled(center, radius, cor_knob);
-    p.circle_stroke(center, radius, Stroke::new(1.0, clarear(cor_knob, 0.25)));
+    p.circle_stroke(center, radius, Stroke::new(1.0_f32, clarear(cor_knob, 0.25)));
     p.circle_filled(center, radius - 5.0, escurecer(cor_knob, 0.85));
-    p.circle_stroke(center, radius - 5.0, Stroke::new(1.0, clarear(cor_knob, 0.15)));
+    p.circle_stroke(center, radius - 5.0, Stroke::new(1.0_f32, clarear(cor_knob, 0.15)));
 
     // pointer
     let frac = if let Some(ops) = opcoes {
@@ -510,14 +551,15 @@ fn knob_control(ui: &mut Ui, label: &str, valor: f32, opcoes: Option<&[String]>,
     let dir = Vec2::new(angle.cos(), angle.sin());
     let p1 = center + dir * 5.0;
     let p2 = center + dir * (radius - 4.0);
-    p.line_segment([p1, p2], Stroke::new(2.5, cor_ponteiro));
+    p.line_segment([p1, p2], Stroke::new(2.5_f32, cor_ponteiro));
     p.circle_filled(p2, 2.0, cor_ponteiro);
 
     // min/max ticks
-    for t in [0.0f32, 1.0] {
+    for tick in 0..=10 {
+        let t = tick as f32 / 10.0;
         let a = std::f32::consts::PI * 0.75 + t * std::f32::consts::PI * 1.5;
         let d = Vec2::new(a.cos(), a.sin());
-        p.line_segment([center + d * (radius + 2.0), center + d * (radius + 5.0)], Stroke::new(1.0, Color32::from_rgba_unmultiplied(cor_texto.r(), cor_texto.g(), cor_texto.b(), 120)));
+        p.line_segment([center + d * (radius + 2.0), center + d * (radius + 5.0)], Stroke::new(1.0_f32, Color32::from_rgba_unmultiplied(cor_texto.r(), cor_texto.g(), cor_texto.b(), 120)));
     }
 
     // label
@@ -569,7 +611,7 @@ fn knob_control(ui: &mut Ui, label: &str, valor: f32, opcoes: Option<&[String]>,
 
 fn pedal_card(ui: &mut Ui, p: &PedalUi, w: f32) -> Option<Acao> {
     let sk = skin_de(&p.id);
-    let h = if sk.layout == LayoutKind::Wah { 320.0 } else { 260.0 };
+    let h = if sk.layout == LayoutKind::Wah { 340.0 } else { 320.0 };
     let (rect, _) = ui.allocate_exact_size(Vec2::new(w, h), Sense::hover());
     let painter = ui.painter_at(rect);
 
@@ -583,15 +625,15 @@ fn pedal_card(ui: &mut Ui, p: &PedalUi, w: f32) -> Option<Acao> {
     let hi = Rect::from_min_max(body.min, Pos2::new(body.max.x, body.min.y + 28.0));
     painter.rect_filled(hi, CornerRadius { nw: 14, ne: 14, sw: 0, se: 0 }, Color32::from_white_alpha(18));
     // border
-    painter.rect_stroke(body, CornerRadius::same(14), Stroke::new(1.0, escurecer(sk.corpo, 0.55)), StrokeKind::Inside);
-    painter.rect_stroke(body.shrink(2.0), CornerRadius::same(12), Stroke::new(1.0, Color32::from_white_alpha(25)), StrokeKind::Inside);
+    painter.rect_stroke(body, CornerRadius::same(14), Stroke::new(1.0_f32, escurecer(sk.corpo, 0.55)), StrokeKind::Inside);
+    painter.rect_stroke(body.shrink(2.0), CornerRadius::same(12), Stroke::new(1.0_f32, Color32::from_white_alpha(25)), StrokeKind::Inside);
 
     let mut acao: Option<Acao> = None;
 
     // header: brand / model
     let brand_y = body.min.y + 12.0;
     painter.text(Pos2::new(body.center().x, brand_y), Align2::CENTER_TOP, &p.marca, FontId::proportional(10.0), Color32::from_rgba_unmultiplied(sk.texto.r(), sk.texto.g(), sk.texto.b(), 180));
-    painter.text(Pos2::new(body.center().x, brand_y + 14.0), Align2::CENTER_TOP, &p.modelo, FontId::proportional(15.0), sk.texto);
+    painter.text(Pos2::new(body.center().x, brand_y + 14.0), Align2::CENTER_TOP, truncar(&p.modelo, 24), FontId::proportional(14.0), sk.texto);
 
     // LED
     let led_center = Pos2::new(body.min.x + 18.0, body.min.y + 22.0);
@@ -600,18 +642,20 @@ fn pedal_card(ui: &mut Ui, p: &PedalUi, w: f32) -> Option<Acao> {
         painter.circle_filled(led_center, 7.0, Color32::from_rgba_unmultiplied(sk.led.r(), sk.led.g(), sk.led.b(), 60));
     }
     painter.circle_filled(led_center, 4.5, led_color);
-    painter.circle_stroke(led_center, 4.5, Stroke::new(1.0, Color32::from_black_alpha(120)));
+    painter.circle_stroke(led_center, 4.5, Stroke::new(1.0_f32, Color32::from_black_alpha(120)));
 
     // knobs area
     let knobs_y = body.min.y + 58.0;
     let knob_count = p.controles.len();
     if knob_count > 0 {
         let knob_w = 58.0;
-        let total_w = knob_count as f32 * knob_w;
-        let start_x = body.center().x - total_w / 2.0;
+        let cols = ((w - 28.0) / knob_w).floor().max(1.0) as usize;
         for (i, c) in p.controles.iter().enumerate() {
-            let krect = Rect::from_min_size(Pos2::new(start_x + i as f32 * knob_w, knobs_y), Vec2::new(knob_w, 74.0));
-            let mut child = ui.new_child(egui::UiBuilder::new().max_rect(krect).layout(egui::Layout::top_down(Align::Center)));
+            let row = i / cols;
+            let in_row = (knob_count - row * cols).min(cols);
+            let start_x = body.center().x - in_row as f32 * knob_w / 2.0;
+            let krect = Rect::from_min_size(Pos2::new(start_x + (i % cols) as f32 * knob_w, knobs_y + row as f32 * 80.0), Vec2::new(knob_w, 74.0));
+            let mut child = ui.new_child(egui::UiBuilder::new().id_salt((&p.id, p.slot_idx, c.idx)).max_rect(krect).layout(egui::Layout::top_down(Align::Center)));
             let r = knob_control(&mut child, &c.rotulo, c.valor, c.opcoes.as_deref(), sk.knob, sk.ponteiro, sk.texto, sk.corpo);
             if let Some(nv) = r {
                 if p.slot_idx == usize::MAX { acao = Some(Acao::SetAmp(c.idx, nv)); } else { acao = Some(Acao::SetPedal(p.slot_idx, c.idx, nv)); }
@@ -620,7 +664,7 @@ fn pedal_card(ui: &mut Ui, p: &PedalUi, w: f32) -> Option<Acao> {
     }
 
     // type badge / art
-    let art_y = knobs_y + 84.0;
+    let art_y = body.max.y - 100.0;
     painter.text(Pos2::new(body.center().x, art_y), Align2::CENTER_TOP, sk.sigla, FontId::proportional(20.0), Color32::from_rgba_unmultiplied(sk.accent.r(), sk.accent.g(), sk.accent.b(), 70));
 
     // footswitch
@@ -630,7 +674,7 @@ fn pedal_card(ui: &mut Ui, p: &PedalUi, w: f32) -> Option<Acao> {
     let sw_bg = if p.ativo { escurecer(sk.corpo, 0.35) } else { escurecer(sk.corpo, 0.55) };
     let sw_bg = if sw_hover { clarear(sw_bg, 0.08) } else { sw_bg };
     painter.rect_filled(sw_rect, CornerRadius::same(8), sw_bg);
-    painter.rect_stroke(sw_rect, CornerRadius::same(8), Stroke::new(1.0, Color32::from_white_alpha(30)), StrokeKind::Inside);
+    painter.rect_stroke(sw_rect, CornerRadius::same(8), Stroke::new(1.0_f32, Color32::from_white_alpha(30)), StrokeKind::Inside);
     // screw dots
     for dx in [-1.0, 1.0] {
         for dy in [-1.0, 1.0] {
@@ -672,13 +716,13 @@ fn amp_card(ui: &mut Ui, p: &PedalUi, w: f32) -> Option<Acao> {
     // tolex body
     let tolex = Color32::from_rgb(0x14, 0x12, 0x10);
     painter.rect_filled(rect, CornerRadius::same(10), tolex);
-    painter.rect_stroke(rect, CornerRadius::same(10), Stroke::new(1.0, Color32::from_rgb(0x3a, 0x33, 0x2b)), StrokeKind::Inside);
+    painter.rect_stroke(rect, CornerRadius::same(10), Stroke::new(1.0_f32, Color32::from_rgb(0x34, 0x40, 0x50)), StrokeKind::Inside);
 
     // gold panel
     let panel = Rect::from_min_max(Pos2::new(rect.min.x + 10.0, rect.min.y + 34.0), Pos2::new(rect.max.x - 10.0, rect.max.y - 18.0));
     let gold = Color32::from_rgb(0xd9, 0xb6, 0x5e);
     painter.rect_filled(panel, CornerRadius::same(4), gold);
-    painter.rect_stroke(panel, CornerRadius::same(4), Stroke::new(1.0, Color32::from_rgb(0xa8, 0x86, 0x3a)), StrokeKind::Inside);
+    painter.rect_stroke(panel, CornerRadius::same(4), Stroke::new(1.0_f32, Color32::from_rgb(0xa8, 0x86, 0x3a)), StrokeKind::Inside);
 
     // logo
     painter.text(Pos2::new(rect.center().x, rect.min.y + 8.0), Align2::CENTER_TOP, "Marshall", FontId::proportional(20.0), Color32::from_rgb(0xf4, 0xef, 0xe2));
@@ -692,7 +736,7 @@ fn amp_card(ui: &mut Ui, p: &PedalUi, w: f32) -> Option<Acao> {
     let start_x = panel.center().x - total_w / 2.0 + 20.0;
     for (i, c) in p.controles.iter().enumerate() {
         let krect = Rect::from_min_size(Pos2::new(start_x + i as f32 * knob_w, panel.min.y + 8.0), Vec2::new(knob_w, 74.0));
-        let mut child = ui.new_child(egui::UiBuilder::new().max_rect(krect).layout(egui::Layout::top_down(Align::Center)));
+        let mut child = ui.new_child(egui::UiBuilder::new().id_salt((&p.id, p.slot_idx, c.idx)).max_rect(krect).layout(egui::Layout::top_down(Align::Center)));
         let r = knob_control(&mut child, &c.rotulo, c.valor, c.opcoes.as_deref(), Color32::from_rgb(0x1a,0x1a,0x1a), Color32::from_rgb(0xd9,0xb6,0x5e), Color32::from_rgb(0x1a,0x14,0x08), gold);
         if let Some(nv) = r { acao = Some(Acao::SetAmp(c.idx, nv)); }
     }
@@ -702,7 +746,7 @@ fn amp_card(ui: &mut Ui, p: &PedalUi, w: f32) -> Option<Acao> {
     let lamp_color = if p.ativo { Color32::from_rgb(0xff, 0x3b, 0x1f) } else { Color32::from_rgb(0x4a, 0x1a, 0x12) };
     if p.ativo { painter.circle_filled(lamp, 10.0, Color32::from_rgba_unmultiplied(255, 60, 30, 50)); }
     painter.circle_filled(lamp, 6.0, lamp_color);
-    painter.circle_stroke(lamp, 6.0, Stroke::new(1.0, Color32::from_rgb(0x80,0x70,0x50)));
+    painter.circle_stroke(lamp, 6.0, Stroke::new(1.0_f32, Color32::from_rgb(0x80,0x70,0x50)));
     painter.text(Pos2::new(rect.max.x - 60.0, panel.min.y + 42.0), Align2::CENTER_TOP, if p.ativo { "ON" } else { "OFF" }, FontId::proportional(9.0), Color32::from_rgb(0x1a,0x14,0x08));
 
     let sw_rect = Rect::from_center_size(Pos2::new(rect.max.x - 60.0, panel.min.y + 72.0), Vec2::new(54.0, 24.0));
@@ -715,11 +759,11 @@ fn amp_card(ui: &mut Ui, p: &PedalUi, w: f32) -> Option<Acao> {
 
     // bottom grille
     let grille = Rect::from_min_max(Pos2::new(rect.min.x + 10.0, rect.max.y - 16.0), Pos2::new(rect.max.x - 10.0, rect.max.y - 6.0));
-    painter.rect_filled(grille, CornerRadius::same(2), Color32::from_rgb(0x1c, 0x18, 0x14));
+    painter.rect_filled(grille, CornerRadius::same(2), Color32::from_rgb(0x1b, 0x21, 0x29));
     // lines
     let mut x = grille.min.x + 4.0;
     while x < grille.max.x - 2.0 {
-        painter.line_segment([Pos2::new(x, grille.min.y + 2.0), Pos2::new(x, grille.max.y - 2.0)], Stroke::new(1.0, Color32::from_rgb(0x2a, 0x25, 0x20)));
+        painter.line_segment([Pos2::new(x, grille.min.y + 2.0), Pos2::new(x, grille.max.y - 2.0)], Stroke::new(1.0_f32, Color32::from_rgb(0x2a, 0x25, 0x20)));
         x += 6.0;
     }
 
@@ -728,8 +772,8 @@ fn amp_card(ui: &mut Ui, p: &PedalUi, w: f32) -> Option<Acao> {
 
 impl App {
     fn tela_catalogo(&mut self, ui: &mut Ui) {
-        ui.heading(RichText::new("Catálogo").color(Color32::from_rgb(0xf3, 0xea, 0xd7)));
-        ui.label(RichText::new("Clique para colocar ou tirar um pedal do board.").color(Color32::from_rgb(0x8a, 0x7f, 0x6d)));
+        ui.heading(RichText::new("Catálogo").color(Color32::from_rgb(0xec, 0xf0, 0xf6)));
+        ui.label(RichText::new("Clique para colocar ou tirar um pedal do board.").color(Color32::from_rgb(0xa2, 0xaf, 0xbf)));
         ui.add_space(8.0);
 
         let mut toggle: Option<usize> = None;
@@ -744,7 +788,7 @@ impl App {
         egui::ScrollArea::vertical().auto_shrink([false,false]).show(ui, |ui| {
             for (i, marca, modelo, tipo, desc, no_board, ano, id) in &itens {
                 let sk = skin_de(id);
-                let frame = egui::Frame::new().fill(Color32::from_rgb(0x20, 0x1c, 0x18)).corner_radius(CornerRadius::same(8)).inner_margin(egui::Margin::symmetric(12, 10)).stroke(Stroke::new(1.0, Color32::from_rgb(0x35, 0x2f, 0x28)));
+                let frame = egui::Frame::new().fill(Color32::from_rgb(0x1c, 0x24, 0x2e)).corner_radius(CornerRadius::same(8)).inner_margin(egui::Margin::symmetric(12, 10)).stroke(Stroke::new(1.0_f32, Color32::from_rgb(0x34, 0x40, 0x50)));
                 frame.show(ui, |ui| {
                     ui.horizontal(|ui| {
                         // color swatch
@@ -753,17 +797,17 @@ impl App {
 
                         ui.vertical(|ui| {
                             ui.horizontal(|ui| {
-                                ui.label(RichText::new(format!("{} {}", marca, modelo)).strong().color(Color32::from_rgb(0xf3,0xea,0xd7)));
-                                ui.label(RichText::new(format!("({})", ano)).small().color(Color32::from_rgb(0x8a,0x7f,0x6d)));
+                                ui.label(RichText::new(format!("{} {}", marca, modelo)).strong().color(Color32::from_rgb(0xec, 0xf0, 0xf6)));
+                                ui.label(RichText::new(format!("({})", ano)).small().color(Color32::from_rgb(0xa2, 0xaf, 0xbf)));
                                 ui.label(RichText::new(tipo).small().color(Color32::from_rgb(0xc8,0x8a,0x2a)));
                             });
-                            ui.label(RichText::new(desc).small().color(Color32::from_rgb(0xb8,0xae,0x9a)));
+                            ui.label(RichText::new(desc).small().color(Color32::from_rgb(0xb6, 0xc2, 0xd1)));
                         });
 
                         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                             let label = if *no_board { "No board ✓" } else { "Adicionar" };
-                            let bg = if *no_board { Color32::from_rgb(0x3a, 0x5a, 0x2a) } else { Color32::from_rgb(0x2b, 0x26, 0x20) };
-                            if ui.add(egui::Button::new(RichText::new(label).color(Color32::from_rgb(0xf3,0xea,0xd7))).fill(bg).corner_radius(CornerRadius::same(6))).clicked() {
+                            let bg = if *no_board { Color32::from_rgb(0x3a, 0x5a, 0x2a) } else { Color32::from_rgb(0x29, 0x33, 0x40) };
+                            if ui.add(egui::Button::new(RichText::new(label).color(Color32::from_rgb(0xec, 0xf0, 0xf6))).fill(bg).corner_radius(CornerRadius::same(6))).clicked() {
                                 toggle = Some(*i);
                             }
                         });
@@ -784,7 +828,7 @@ impl App {
 
     fn tela_log(&mut self, ui: &mut Ui) {
         ui.horizontal(|ui| {
-            ui.heading(RichText::new("Log do motor de áudio").color(Color32::from_rgb(0xf3, 0xea, 0xd7)));
+            ui.heading(RichText::new("Log do motor de áudio").color(Color32::from_rgb(0xec, 0xf0, 0xf6)));
             if ui.small_button("Limpar").clicked() {
                 if let Ok(mut l) = self.log.lock() { l.clear(); }
             }
@@ -793,7 +837,7 @@ impl App {
         let linhas = self.log.lock().map(|v| v.clone()).unwrap_or_default();
         egui::ScrollArea::vertical().auto_shrink([false,false]).stick_to_bottom(true).show(ui, |ui| {
             if linhas.is_empty() {
-                ui.label(RichText::new("(nenhuma mensagem ainda)").color(Color32::from_rgb(0x8a,0x7f,0x6d)));
+                ui.label(RichText::new("(nenhuma mensagem ainda)").color(Color32::from_rgb(0xa2, 0xaf, 0xbf)));
             } else {
                 for l in &linhas {
                     ui.label(RichText::new(l).monospace().color(Color32::from_rgb(0xd8,0xd0,0xc0)));
