@@ -2,11 +2,11 @@
 name = "musicfx"
 version = "0.2.0"
 edition = "2021"
-description = "Simulador de pedais de guitarra em tempo real, no terminal"
+description = "Simulador de pedais de guitarra em tempo real"
 
 [dependencies]
 cpal = "0.15"
-ratatui = "0.29"
+eframe = "0.31"
 rtrb = "0.3"
 hound = "3.5"
 serde = { version = "1", features = ["derive"] }

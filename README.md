@@ -1,19 +1,19 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-1.80%2B-orange?logo=rust&logoColor=white" />
-  <img src="https://img.shields.io/badge/TUI-ratatui-5967FF" />
+  <img src="https://img.shields.io/badge/GUI-egui%2Feframe-5967FF" />
   <img src="https://img.shields.io/badge/Audio-cpal-4a9" />
 </p>
 
 # musicfx
 
-Simulador de pedais de guitarra em tempo real, no terminal. Cada pedal é modelado a partir do esquema
+Simulador de pedais de guitarra em tempo real. Cada pedal é modelado a partir do esquema
 do circuito original (estágios de ganho, clipping por diodos, tone stacks, BBD etc.) e desenhado
 para ser reconhecido de longe como o modelo real: cor do gabinete, posição dos knobs, serigrafia e
 tipo de footswitch.
 
 ![Pedalboard](assets/images/tela.png)
 
-> Branches: **`python`** (Python + Textual) e **`rust`** (esta, Rust + ratatui + cpal).
+> Branches: **`python`** (Python + Textual, terminal) e **`rust`** (esta, Rust + egui/eframe + cpal, interface gráfica).
 
 ## Equipamentos
 
@@ -42,7 +42,7 @@ tipo de footswitch.
 cargo run --release
 ```
 
-Escolha os dispositivos de entrada/saída clicando em `IN`/`OUT` no topo e ligue o áudio com `F5` (ou no botão POWER).
+Escolha os dispositivos de entrada/saída nos seletores `IN`/`OUT` no topo e ligue o áudio no botão **AUDIO ON**.
 
 ## Controles
 
@@ -57,3 +57,4 @@ Escolha os dispositivos de entrada/saída clicando em `IN`/`OUT` no topo e ligue
 | Sair (salva o estado) | `Ctrl+Q` |
 
 O estado (knobs, pedais ligados, ordem e dispositivos) fica em `data/estado.json`.
+
