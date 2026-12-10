@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/framework-Textual-5967FF?logo=textual" />
-  <img src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Rust-1.80%2B-orange?logo=rust&logoColor=white" />
+  <img src="https://img.shields.io/badge/TUI-ratatui-5967FF" />
+  <img src="https://img.shields.io/badge/Audio-cpal-4a9" />
 </p>
 
 # musicfx
@@ -13,7 +13,7 @@ tipo de footswitch.
 
 ![Pedalboard](assets/images/tela.png)
 
-> Branches: **`python`** (esta, Python + Textual) e **`rust`** (reescrita em Rust + ratatui + cpal).
+> Branches: **`python`** (Python + Textual) e **`rust`** (esta, Rust + ratatui + cpal).
 
 ## Equipamentos
 
@@ -38,23 +38,22 @@ tipo de footswitch.
 
 ## Rodando
 
+```bash
+cargo run --release
 ```
-python -m venv .venv
-.venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-python main.py
-```
+
+Escolha os dispositivos de entrada/saída clicando em `IN`/`OUT` no topo e ligue o áudio com `F5` (ou no botão POWER).
 
 ## Controles
 
 | Ação | Como |
 |---|---|
-| Girar knob | roda do mouse, arrastar, ou ↑/↓ com o knob em foco (shift = passo maior) |
-| Ligar/desligar pedal | clicar no footswitch, ou espaço com um knob do pedal em foco |
+| Girar knob | roda do mouse sobre o knob, ou ↑/↓ com o knob em foco (Shift = passo maior) |
+| Ligar/desligar pedal | clicar no footswitch, ou Espaço com um knob do pedal em foco |
 | Mudar o pedal de lugar na cadeia | `<` / `>` |
-| Áudio on/off | botão POWER ou F5 |
-| Gravar / parar | REC ou F6 / F7 (salva `gravacao.wav`) |
-| Telas | F1 board · F2 catálogo (escolher pedais do board) · F3 log |
-| Sair (salva o estado) | Ctrl+Q |
+| Áudio on/off | botão POWER ou `F5` |
+| Gravar / parar | REC ou `F6` / `F7` (salva `gravacao.wav`) |
+| Telas | `F1` board · `F2` catálogo (escolher pedais do board) · `F3` log |
+| Sair (salva o estado) | `Ctrl+Q` |
 
-O estado (knobs, pedais ligados, ordem e dispositivos) fica em `data/musicfx.db`.
+O estado (knobs, pedais ligados, ordem e dispositivos) fica em `data/estado.json`.

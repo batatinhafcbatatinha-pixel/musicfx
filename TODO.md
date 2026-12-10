@@ -1,9 +1,0 @@
-- [] pode adicionar backing track
-- [] poder montar setups
-- [] poder escolher a taxa de amostragem e o tamanho do buffer
-- [] listar mais entradas e saidas
-- [] testar gravação
-- [] arrumar carregar entradas e saidas do banco e salvar pedais e amps no banco
-- [] arrumar clipping quando usa o Centaur pela primeira vez
-- [] arrumar clipping quando usa quando usa Delay + Reverb
-- [] Testar amplificadores

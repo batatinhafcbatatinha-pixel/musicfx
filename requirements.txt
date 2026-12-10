@@ -1,4 +1,0 @@
-sounddevice
-textual>=8
-numpy
-scipy
